@@ -1,0 +1,115 @@
+
+body {
+  font-family: Georgia, serif;
+  background: #f7f0e6;
+  color: #36543b;
+  text-align: center;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 42px;
+  color: #315c3b;
+}
+
+p {
+  font-size: 20px;
+  color: #78634f;
+}
+
+.arbol-container {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.arbol img {
+  width: 100%;
+  max-width: 950px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 15px;
+}
+
+.contenido-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1400px;
+  margin: 20px auto;
+}
+
+.arbol-container {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+}
+
+.arbol img {
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.arbol {
+  position: relative;
+  display: inline-block;
+}
+
+#deseos-colgados {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 150px;
+}
+
+.acciones button {
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #315c3b;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.acciones button:hover {
+  background: #527d50;
+  transform: scale(1.04);
+}
+#deseos-colgados {
+  display: block;
+}
+
+#deseos-colgados p {
+  position: absolute;
+  width: 75px;
+  min-height: 40px;
+  padding: 7px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.2;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #d6bd75;
+}
