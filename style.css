@@ -113,3 +113,34 @@ p {
   text-align: center;
   border: 1px solid #d6bd75;
 }
+#deseos-colgados p::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: #c6a34a;
+  top: -18px;
+  left: 50%;
+}
+#deseos-colgados p {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+#deseos-colgados p:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+#deseos-colgados p {
+  transform-origin: top center;
+  animation: balanceo 3s ease-in-out infinite alternate;
+}
+
+@keyframes balanceo {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
