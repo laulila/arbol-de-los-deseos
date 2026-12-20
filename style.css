@@ -1,8 +1,13 @@
 
 body {
   font-family: Georgia, serif;
-  background: #f7f0e6;
-  color: #36543b;
+  background-image:
+    linear-gradient(rgba(15, 40, 25, 0.35), rgba(15, 40, 25, 0.35)),
+    url("public/bosque-fondo.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #f5e8c8;
   text-align: center;
   margin: 0;
   padding: 40px 20px;
@@ -10,26 +15,12 @@ body {
 
 h1 {
   font-size: 42px;
-  color: #315c3b;
+  color: #f5e8c8;
 }
 
 p {
   font-size: 20px;
-  color: #78634f;
-}
-
-.arbol-container {
-  margin-top: 20px;
-  padding: 10px;
-}
-
-.arbol img {
-  width: 100%;
-  max-width: 950px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 15px;
+  color: #f5e8c8;
 }
 
 .contenido-principal {
@@ -48,27 +39,18 @@ p {
   padding: 10px;
 }
 
+.arbol {
+  position: relative;
+  display: inline-block;
+}
+
 .arbol img {
   width: 100%;
   max-width: 850px;
   height: auto;
   display: block;
   margin: 0 auto;
-}
-.arbol {
-  position: relative;
-  display: inline-block;
-}
-
-#deseos-colgados {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  pointer-events: none;
+  border-radius: 15px;
 }
 
 .acciones {
@@ -80,25 +62,32 @@ p {
 
 .acciones button {
   padding: 15px;
-  border: none;
+  border: 1px solid #d6bd75;
   border-radius: 12px;
-  background: #315c3b;
-  color: white;
+  background: #e5d6a8;
+  color: #24452e;
   font-family: Georgia, serif;
   font-size: 16px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .acciones button:hover {
-  background: #527d50;
+  background: #f5e8c8;
   transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
+
 #deseos-colgados {
+  position: absolute;
+  inset: 0;
   display: block;
+  pointer-events: none;
 }
 
 #deseos-colgados p {
   position: absolute;
+  color: #36543b;
   width: 75px;
   min-height: 40px;
   padding: 7px;
@@ -112,7 +101,12 @@ p {
   align-items: center;
   text-align: center;
   border: 1px solid #d6bd75;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+  transform-origin: top center;
+  animation: balanceo 3s ease-in-out infinite alternate;
 }
+
 #deseos-colgados p::before {
   content: "";
   position: absolute;
@@ -122,18 +116,10 @@ p {
   top: -18px;
   left: 50%;
 }
-#deseos-colgados p {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: default;
-}
 
 #deseos-colgados p:hover {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
   z-index: 10;
-}
-#deseos-colgados p {
-  transform-origin: top center;
-  animation: balanceo 3s ease-in-out infinite alternate;
 }
 
 @keyframes balanceo {
