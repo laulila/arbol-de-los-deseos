@@ -130,3 +130,64 @@ p {
     rotate: 5deg;
   }
 }
+
+/* Adaptación para celulares */
+@media (max-width: 700px) {
+  body {
+    padding: 20px 10px;
+    background-attachment: scroll;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .contenido-principal {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin: 15px auto;
+  }
+
+  .arbol-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+  }
+
+  .arbol {
+    display: block;
+    width: 100%;
+  }
+
+  .arbol img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .acciones button {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  #deseos-colgados p {
+    width: 65px;
+    min-height: 35px;
+    padding: 5px;
+    font-size: 9px;
+  }
+}
