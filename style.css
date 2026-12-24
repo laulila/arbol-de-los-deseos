@@ -191,3 +191,19 @@ p {
     font-size: 9px;
   }
 }
+#btn-crear-arbol {
+  background-color: #477b52;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 15px auto 25px;
+  display: block;
+  transition: background-color 0.3s;
+}
+
+#btn-crear-arbol:hover {
+  background-color: #315b3c;
+}

@@ -1,6 +1,5 @@
 
 import { db } from "./firebase.js";
-
 import {
   collection,
   addDoc,
@@ -8,6 +7,8 @@ import {
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+const parametros = new URLSearchParams(window.location.search);
+const idArbol = parametros.get("arbol");
 
 // Crear visualmente una tarjeta para cada deseo
 function crearTarjeta(nombre, deseo, posicion) {
@@ -70,7 +71,7 @@ export function configurarDeseos(formulario, deseosColgados) {
 
   // Escuchar los deseos guardados en Firebase
   onSnapshot(
-    collection(db, "deseos"),
+    collection(db, "arboles", idArbol, "deseos"),
     (snapshot) => {
       deseosColgados.replaceChildren();
 
@@ -145,7 +146,7 @@ export function configurarDeseos(formulario, deseosColgados) {
 
     // Guardar el deseo en Firebase
     try {
-      await addDoc(collection(db, "deseos"), {
+      await addDoc(collection(db, "arboles", idArbol, "deseos"), {
         nombre: nombre.trim(),
         deseo: deseo.trim(),
         fecha: serverTimestamp(),
