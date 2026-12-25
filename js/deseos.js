@@ -108,8 +108,8 @@ export function configurarDeseos(formulario, deseosColgados) {
       return;
     }
 
-    if (deseo.trim().length > 120) {
-      alert("Tu deseo puede tener un máximo de 120 caracteres ✨");
+    if (deseo.trim().length > 80) {
+      alert("Tu deseo puede tener un máximo de 80 caracteres ✨");
       return;
     }
 
@@ -157,7 +157,7 @@ export function configurarDeseos(formulario, deseosColgados) {
       });
 
       // Limpiar el formulario después de guardar
-      formulario.innerHTML = "";
+      formulario.replaceChildren();
 
     } catch (error) {
       console.error("Error al guardar el deseo:", error);

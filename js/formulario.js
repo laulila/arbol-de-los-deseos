@@ -1,18 +1,38 @@
+
 export function configurarFormulario(botonDeseo, formulario) {
 
   // Mostrar el formulario
   botonDeseo.addEventListener("click", function () {
-    formulario.innerHTML = `
-      <h2>Dejá tu deseo ✨</h2>
 
-      <input type="text" id="nombre" placeholder="Tu nombre">
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Dejá tu deseo ✨";
 
-      <textarea id="deseo" maxlength="120" placeholder="Escribí tu deseo..."></textarea>
+    const inputNombre = document.createElement("input");
+    inputNombre.type = "text";
+    inputNombre.id = "nombre";
+    inputNombre.placeholder = "Tu nombre";
 
-      <p id="contador-palabras">0 / 120 caracteres</p>
+    const textareaDeseo = document.createElement("textarea");
+    textareaDeseo.id = "deseo";
+    textareaDeseo.maxLength = 80;
+    textareaDeseo.placeholder = "Escribí tu deseo...";
 
-      <button id="enviar-deseo">Colgar mi deseo 🌟</button>
-    `;
+    const contador = document.createElement("p");
+    contador.id = "contador-palabras";
+    contador.textContent = "0 / 80 caracteres";
+
+    const botonEnviar = document.createElement("button");
+    botonEnviar.type = "button";
+    botonEnviar.id = "enviar-deseo";
+    botonEnviar.textContent = "Colgar mi deseo 🌟";
+
+    formulario.replaceChildren(
+      titulo,
+      inputNombre,
+      textareaDeseo,
+      contador,
+      botonEnviar
+    );
   });
 
   // Contar caracteres mientras se escribe
@@ -21,7 +41,7 @@ export function configurarFormulario(botonDeseo, formulario) {
       const caracteres = evento.target.value.length;
 
       document.getElementById("contador-palabras").textContent =
-        `${caracteres} / 120 caracteres`;
+        `${caracteres} / 80 caracteres`;
     }
   });
 
